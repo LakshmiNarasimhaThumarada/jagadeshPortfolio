@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --color-luxury-gold: #C5A880;
+  --color-luxury-dark: #0A0A0A;
+  --color-luxury-gray: #121212;
+  --color-luxury-card: #181818;
+  --color-luxury-sand: #8E8A82;
+  --color-luxury-white: #F5F5F7;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-luxury-dark);
+    color: var(--color-luxury-white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A880;
+}
+
+/* Selection style */
+::selection {
+  background-color: #C5A880;
+  color: #0A0A0A;
+}
+
+/* Custom background animation and lens shutter keyframes */
+@keyframes shutterCloseOpen {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(0.1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.shutter-animation {
+  animation: shutterCloseOpen 0.6s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
