@@ -8,7 +8,7 @@ interface HomeProps {
 
 export const Home: React.FC<HomeProps> = ({ onExplore }) => {
   return (
-    <div className="relative w-full min-h-[calc(100vh-5rem)] flex flex-col md:flex-row items-center justify-center gap-10 md:gap-16 z-10 px-6 md:px-12 py-12 select-none max-w-7xl mx-auto">
+    <div className="relative w-full min-h-[calc(100vh-5rem)] flex flex-col md:flex-row items-center justify-center gap-10 md:gap-16 z-10 px-6 md:px-12 pt-28 pb-12 md:py-12 select-none max-w-7xl mx-auto">
       
       {/* Left Column: Premium Profile Picture Frame */}
       <div className="w-full md:w-5/12 flex justify-center items-center">
