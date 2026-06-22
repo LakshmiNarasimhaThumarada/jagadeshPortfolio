@@ -8,11 +8,43 @@ interface HomeProps {
 
 export const Home: React.FC<HomeProps> = ({ onExplore }) => {
   return (
-    <div className="relative w-full min-h-[calc(100vh-5rem)] flex items-center justify-center md:justify-end z-10 px-4 md:px-12 select-none">
-      {/* Right Column: Profile Title */}
-      <div className="w-full md:w-1/2 flex flex-col justify-center items-start text-left max-w-xl">
+    <div className="relative w-full min-h-[calc(100vh-5rem)] flex flex-col md:flex-row items-center justify-center gap-10 md:gap-16 z-10 px-6 md:px-12 py-12 select-none max-w-7xl mx-auto">
+      
+      {/* Left Column: Premium Profile Picture Frame */}
+      <div className="w-full md:w-5/12 flex justify-center items-center">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          className="relative w-72 sm:w-80 md:w-full max-w-md aspect-[4/5] rounded-2xl overflow-hidden border border-[#C5A880]/20 shadow-[0_0_60px_rgba(197,168,128,0.06)] bg-[#121212] group"
+          initial={{ opacity: 0, scale: 0.92, y: 15 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {/* Ambient Inner Shadow/Glow */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,#0A0A0A_95%)] z-10 pointer-events-none opacity-40" />
+
+          {/* Profile Image (Loaded from public folder) */}
+          <img
+            src="/profilePic.png"
+            alt="Jagadeesh Bheemalingam"
+            className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+            onError={(e) => {
+              // Fallback styling if the image is missing
+              const target = e.target as HTMLImageElement;
+              target.style.display = 'none';
+            }}
+          />
+
+          {/* Subtle gold overlay highlights on hover */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent z-10 pointer-events-none opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
+          
+          {/* Interactive frame border highlight */}
+          <div className="absolute inset-0 border-2 border-transparent group-hover:border-[#C5A880]/25 transition-colors duration-700 rounded-2xl z-20 pointer-events-none" />
+        </motion.div>
+      </div>
+
+      {/* Right Column: Title & Subtitle Credentials */}
+      <div className="w-full md:w-7/12 flex flex-col justify-center items-start text-left max-w-xl">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
@@ -74,6 +106,7 @@ export const Home: React.FC<HomeProps> = ({ onExplore }) => {
           <ArrowRight size={14} className="group-hover:translate-x-1.5 transition-transform duration-300" />
         </motion.button>
       </div>
+
     </div>
   );
 };

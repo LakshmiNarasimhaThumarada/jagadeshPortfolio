@@ -45,9 +45,8 @@ export const SkillsTools: React.FC = () => {
   ];
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: {},
     visible: {
-      opacity: 1,
       transition: { staggerChildren: 0.1, delayChildren: 0.1 },
     },
   };
@@ -63,7 +62,7 @@ export const SkillsTools: React.FC = () => {
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-100px" }}
+      viewport={{ once: true, amount: 0.05 }}
     >
       {/* Section Title */}
       <motion.div className="mb-12 md:mb-16 text-left" variants={itemVariants}>
