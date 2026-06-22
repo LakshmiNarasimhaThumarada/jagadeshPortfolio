@@ -61,8 +61,7 @@ export const SkillsTools: React.FC = () => {
       className="max-w-6xl mx-auto w-full py-8 md:py-16 px-4"
       variants={containerVariants}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.05 }}
+      animate="visible"
     >
       {/* Section Title */}
       <motion.div className="mb-12 md:mb-16 text-left" variants={itemVariants}>

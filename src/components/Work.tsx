@@ -2,6 +2,20 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Instagram, Youtube, ArrowUpRight, TrendingUp } from 'lucide-react';
 
+const GoogleDriveIcon: React.FC<{ size?: number; className?: string }> = ({ size = 20, className = '' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    width={size}
+    height={size}
+    fill="currentColor"
+    className={className}
+  >
+    <path d="M8.81 2.25H15.2l6.55 11.38h-6.39L8.81 2.25z" />
+    <path d="M15.2 13.63L12.01 19.16H2.43l3.19-5.53H15.2z" />
+    <path d="M9.01 3.3L2.43 14.67l3.19 5.53 6.57-11.38L9.01 3.3z" />
+  </svg>
+);
+
 export const Work: React.FC = () => {
   const projects = [
     {
@@ -27,6 +41,14 @@ export const Work: React.FC = () => {
       link: 'https://www.youtube.com/@Rajeshbreakdowns',
       icon: <Youtube size={20} className="text-[#C5A880]" />,
       stats: 'Cinematic Storytelling'
+    },
+    {
+      title: 'Royal Vetcare Clinic',
+      platform: 'Lead Gen & Content Strategy',
+      description: 'Developed complete content strategies and visual guidelines. Generated 20+ qualified business leads, building brand authority and direct client bookings.',
+      link: 'https://drive.google.com/file/d/17Lk1E6D4Fv2ukcsJXAZuQ18r-fIWOITt/view?usp=drivesdk',
+      icon: <GoogleDriveIcon size={20} className="text-[#C5A880]" />,
+      stats: '15+ Leads Generated'
     }
   ];
 
@@ -47,8 +69,7 @@ export const Work: React.FC = () => {
       className="max-w-6xl mx-auto w-full py-8 md:py-16 px-4"
       variants={containerVariants}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.05 }}
+      animate="visible"
     >
       {/* Section Title */}
       <motion.div className="mb-12 md:mb-16 text-left" variants={itemVariants}>
@@ -62,14 +83,14 @@ export const Work: React.FC = () => {
       </motion.div>
 
       {/* Grid List */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {projects.map((project, index) => (
           <motion.a
             key={index}
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="group border border-white/5 bg-[#121212]/30 hover:bg-[#121212]/50 hover:border-[#C5A880]/20 rounded-2xl p-6 md:p-8 flex flex-col justify-between h-[360px] shadow-xl relative overflow-hidden transition-all duration-500 cursor-pointer block"
+            className="group border border-white/5 bg-[#121212]/30 hover:bg-[#121212]/50 hover:border-[#C5A880]/20 rounded-2xl p-6 md:p-8 flex flex-col justify-between h-[360px] shadow-xl relative overflow-hidden transition-all duration-500 cursor-pointer"
             variants={itemVariants}
             whileHover={{ y: -6 }}
           >
